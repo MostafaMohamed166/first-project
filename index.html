@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>projectWIN</title>
+  <link rel="stylesheet" href="./css/bootstrap.rtl.min.css">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+<div class="position-relative overflow-hidden p-3 p-md-5 m-md-3 text-center bg-light">
+  <div class="col-md-6 p-lg-5 mx-auto my-5">
+    <h1 class="display-4 fw-normal">اكسب معنا</h1>
+    <p class="lead fw-normal">باقي على فتح التسجيل</p>
+    <h3 id="countdown" class="fw-bold text-danger"></h3>
+    <p class="lead fw-normal">للسحب على كورس قرماني مجاني</p>
+  </div>
+  <div class="container">
+    <h3>للدخول في السحب اتبع ما يلي:</h3>
+    <ul class="list-group list-group-flush">
+      <li class="list-group-item">تابع البث المباشر على صفحتي على فيسبوك بالتاريخ المذكور اعلاه</li>
+      <li class="list-group-item">ساقوم ببث مباشر لمده ساعه</li>
+      <li class="list-group-item">خلال فتره الساعه سيتم فتح التسجيل لتسجيل بياناتك</li>
+      <li class="list-group-item">بنهايه البث سيتم اختيار اسم واحد عشوائي </li>
+      <li class="list-group-item">الرابح سيفوز بكورس قرماني مجاني</li>
+    </ul>
+  </div>
+</div>
+
+
+
+<div class="container">
+  <div class="position-relative text-center">
+    <div class="col-md-5 p-lg-5 mx-auto my-5">
+
+      <form id="registerForm">
+        <h3>الرجاء ادخل معلوماتك</h3>
+
+        <div class="mb-3">
+          <label for="firstName" class="form-label">الاسم الاول</label>
+          <input type="text" name="firstName" class="form-control" id="firstName">
+        </div>
+
+        <div class="mb-3">
+          <label for="lastName" class="form-label">الاسم الاخير</label>
+          <input type="text" name="lastName" class="form-control" id="lastName">
+        </div>
+
+        <div class="mb-3">
+          <label for="email" class="form-label">البريد الالكتروني</label>
+          <input type="email" name="email" class="form-control" id="email">
+        </div>
+
+        <button type="submit" class="btn btn-primary">ارسال المعلومات</button>
+      </form>
+
+    </div>
+  </div>
+</div>
+
+<!-- Button trigger modal -->
+<div class="d-grid gap-2 col-6 mx-auto my-5">
+  <button type="button" id="winnerBtn" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#winnerModal">
+    اختيار الرابح
+  </button>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="winnerModal" tabindex="-1" aria-labelledby="winnerModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title"> الرابح في المسابقة</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+      </div>
+      <div class="modal-body text-center">
+        <h2 id="winnerName">لم يتم اختيار رابح بعد</h2>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="./js/bootstrap.bundle.min.js"></script>
+<script>
+  // 🔹 مصفوفة المشاركين
+  const participants = [
+    "أحمد علي",
+    "محمد محمود",
+    "سارة حسن",
+    "محمود مصطفى",
+    "فاطمة خالد"
+  ];
+
+  // 🔹 اختيار فائز عشوائي
+  document.getElementById("winnerBtn").addEventListener("click", function() {
+    if (participants.length > 0) {
+      const randomIndex = Math.floor(Math.random() * participants.length);
+      document.getElementById("winnerName").innerText = participants[randomIndex];
+    } else {
+      document.getElementById("winnerName").innerText = "لا يوجد مشاركين";
+    }
+  });
+
+  // 🔹 تسجيل الأسماء (فقط في Array محلية)
+  const form = document.getElementById("registerForm");
+  form.addEventListener("submit", function(e) {
+    e.preventDefault();
+    const fname = document.getElementById("firstName").value;
+    const lname = document.getElementById("lastName").value;
+    if(fname && lname){
+      participants.push(fname + " " + lname);
+      alert("تم تسجيلك بنجاح ");
+      form.reset();
+    } else {
+      alert("الرجاء إدخال الاسم الأول والأخير");
+    }
+  });
+
+  // 🔹 عداد تنازلي
+  const countdownElement = document.getElementById("countdown");
+
+  // حدد وقت النهاية (مثال: بعد 1 دقيقة من الآن)
+  const targetDate = new Date();
+  targetDate.setMinutes(targetDate.getMinutes() + 1);
+
+  function updateCountdown() {
+    const now = new Date().getTime();
+    const distance = targetDate - now;
+
+    if (distance <= 0) {
+      countdownElement.innerHTML = " التسجيل مفتوح الآن!";
+      return;
+    }
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    countdownElement.innerHTML =
+      (days > 0 ? days + " يوم " : "") +
+      (hours > 0 ? hours + " ساعة " : "") +
+      minutes + " دقيقة " +
+      seconds + " ثانية ";
+  }
+
+  setInterval(updateCountdown, 1000);
+</script>
+</body>
+</html>
